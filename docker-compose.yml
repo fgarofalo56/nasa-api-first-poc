@@ -121,7 +121,7 @@ services:
 
   # ── gateway (Kong OSS, DB-less): JWT · rate-limit · prometheus · correlation-id ─
   kong:
-    image: kong:3.8
+    image: kong:3.9.5
     restart: unless-stopped
     environment:
       KONG_DATABASE: "off"

@@ -145,7 +145,7 @@ cfg = {"_format_version":"3.0","_transform":True,
   ]}
 import pathlib; d=pathlib.Path("temp/deploy/kong-build"); d.mkdir(parents=True,exist_ok=True)
 (d/"kong.yml").write_text(yaml.safe_dump(cfg,sort_keys=False),encoding="utf-8")
-(d/"Dockerfile").write_text("FROM kong:3.8\nCOPY kong.yml /kong.yml\n",encoding="utf-8")
+(d/"Dockerfile").write_text("FROM kong:3.9.5\nCOPY kong.yml /kong.yml\n",encoding="utf-8")
 print("kong build context ready")
 PY
 az acr build -r "$ACR" -t kong:latest -f temp/deploy/kong-build/Dockerfile temp/deploy/kong-build --no-logs >/dev/null
